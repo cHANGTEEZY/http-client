@@ -3,6 +3,7 @@ package main
 import (
 	"fmt"
 	"log"
+	"strings"
 )
 
 func main() {
@@ -11,12 +12,10 @@ func main() {
 		log.Fatalf("error getting issue data: %v", err)
 	}
 
-	output := ""
+	var output strings.Builder
 
-	for _, data := range issues {
-		output += string(data)
-	}
+	output.Write(issues)
 
-	fmt.Println(output)
+	fmt.Println(output.String())
 
 }
