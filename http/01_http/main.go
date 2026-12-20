@@ -1,6 +1,7 @@
 package main
 
 import (
+	"fmt"
 	"log"
 )
 
@@ -10,7 +11,12 @@ func main() {
 		log.Fatalf("error getting issue data: %v", err)
 	}
 
-	// Don't edit above this line
+	output := ""
 
-	// ?
+	for _, data := range issues {
+		output += string(data)
+	}
+
+	fmt.Println(output)
+
 }
