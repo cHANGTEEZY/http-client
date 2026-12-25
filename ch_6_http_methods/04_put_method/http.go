@@ -36,8 +36,8 @@ func updateUser(baseURL, id, apiKey string, data User) (User, error) {
 
 	defer res.Body.Close()
 
-	if res.StatusCode != 200 {
-		return user, fmt.Errorf("error updating resource")
+	if res.StatusCode <200 || res.StatusCode >=300 {
+		return user, fmt.Errorf("unexpected status code: %d", res.StatusCode)
 	}
 
 	decodeErr := json.NewDecoder(res.Body).Decode(&user)
@@ -67,8 +67,8 @@ func getUserById(baseURL, id, apiKey string) (User, error) {
 
 	res, resErr := client.Do(req)
 
-	if res.StatusCode != 200 {
-		return user, fmt.Errorf("error updating user")
+	if res.StatusCode != http.StatusOK {
+		return user, fmt.Errorf("unexpected status: %s", res.Status)
 	}
 
 	if resErr != nil {
